@@ -1,0 +1,123 @@
+@use "./normalize";
+@use "./variables" as variables;
+
+.square {
+  display: block;
+  margin: 0 auto;
+  fill: #136ff9;
+  transition: fill 0.5s;
+
+  animation: spin 3s linear infinite;
+
+  &:hover {
+    fill: #ee8ae6;
+  }
+}
+
+@keyframes spin {
+  0% {
+    fill: #136ff9;
+    stroke: #8aecee;
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    fill: #ee8ae6;
+    stroke: #6d70bb;
+    transform: translateX(100px) rotate(180deg);
+  }
+  100% {
+    fill: #136ff9;
+    stroke: #8aecee;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.rectangle {
+  fill: transparent;
+  stroke: #34c2c7;
+  stroke-width: 5px;
+  stroke-dasharray: 20;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    dash 1s linear infinite,
+    drop 1.2s ease-out forwards infinite reverse;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.circle {
+  display: block;
+  fill: #e2f0ff;
+  stroke: #0a84ff;
+  stroke-width: 5px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+.ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    pulse 1.2s infinite ease-in-out,
+    el 5s linear infinite;
+  display: block;
+  fill: #ebfb0e;
+  stroke: #0aff95;
+  stroke-width: 5px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes el {
+  0% {
+    fill: #13f9a5;
+    stroke: #8aecee;
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    fill: #a38aee;
+    stroke: #ab0b0b;
+    transform: translateX(100px) rotate(180deg);
+  }
+  100% {
+    fill: #def913;
+    stroke: #8aecee;
+    transform: translateX(0) rotate(0deg);
+  }
+}
